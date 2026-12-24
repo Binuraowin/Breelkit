@@ -5,6 +5,7 @@
   "author": { "name": "Binura Jayathunga" },
   "homepage": "https://github.com/Binuraowin/Breelkit",
   "repository": "https://github.com/Binuraowin/Breelkit",
+  "icon": "./.claude-plugin/icon.png",
   "license": "MIT",
   "keywords": ["video", "reels", "shorts", "animation", "text-to-speech", "explainer"]
 }
