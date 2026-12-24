@@ -1,3 +1,5 @@
+<img src="plugins/breelkit/.claude-plugin/icon.png" width="96" alt="">
+
 # Breelkit
 
 Make animated explainer reels by talking to Claude. Give it an idea, a script or a blog post. You get a vertical video with a voice, word-by-word captions, a cover image and a post caption.

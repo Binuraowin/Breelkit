@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <title>Breelkit</title>
+  <rect width="1024" height="1024" fill="#2348ff"/>
+  <path d="M292 176H548C672 176 744 246 744 344C744 412 710 462 656 486C738 508 790 570 790 654C790 772 702 848 566 848H292C260 848 240 828 240 796V228C240 196 260 176 292 176Z" fill="#fff" stroke="#13211d" stroke-width="40" stroke-linejoin="round"/>
+  <g fill="#ffc21a" stroke="#13211d" stroke-width="28" stroke-linejoin="round">
+    <path d="M400 254V430L572 342Z"/>
+    <path d="M400 556V762L604 659Z"/>
+  </g>
+</svg>
