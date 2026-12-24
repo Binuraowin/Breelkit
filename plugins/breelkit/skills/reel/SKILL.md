@@ -14,13 +14,15 @@ Run every command like this, with quotes around paths:
 node "${CLAUDE_PLUGIN_ROOT}/engine/cli.mjs" <command> --data "${CLAUDE_PLUGIN_DATA}"
 ```
 
-Commands: `new`, `voice`, `check`, `sheet`, `still`, `render`, `post`, `prefs`, `list`, `doctor`. Run it with no command to see the options.
+Commands: `new`, `voice`, `check`, `sheet`, `still`, `render`, `post`, `prefs`, `log`, `stats`, `list`, `doctor`. Run it with no command to see the options.
 
 ## 1. Get ready
 
 Run `doctor`. If anything is missing, follow the plugin's `setup` skill first.
 
 Run `prefs` to see where the user publishes. If nothing is saved, ask once, in the same message as the script: which of YouTube, Instagram, Facebook and TikTok they post to. If they already said, don't ask. Never hold up the video for this.
+
+If `~/Breelkit/lessons.md` exists, read it. It says what has worked for this user's own videos. Use it for the hook, length and pace, and tell the user in one line which lesson you used. Lessons are hints from a few videos: what the user asks for now always comes first.
 
 If the user is changing an existing reel, find it in `~/Breelkit/reels/`, make the change and go to the step it affects. A script change needs steps 3 to 6. A visual change needs steps 4 to 6 for that scene only.
 
@@ -52,6 +54,7 @@ Run `new <short-name> --style <style>`. It prints the reel's folder. Fill in `re
   "style": "chalk", "voice": "af_sarah", "speed": 1.05, "captions": true,
   "brand": { "handle": "@name", "accent": "#2348ff" },
   "cover": { "scene": "hook", "at": "end" },
+  "traits": { "hook": "surprise", "topic": "phones" },
   "scenes": [
     { "id": "hook", "narration": "Your phone hits {eighty}eighty percent fast. Then it {crawl}crawls." },
     { "id": "logo", "seconds": 1.5 }
@@ -61,6 +64,7 @@ Run `new <short-name> --style <style>`. It prints the reel's folder. Fill in `re
 
 - `{name}` marks a **cue**: the moment the next word is spoken. It is not read aloud. Put one before each word that something on screen should land on.
 - `hold` adds quiet seconds after a scene's narration. `seconds` sets the length of a silent scene.
+- `traits` lets later results be compared. `hook` is one of `question`, `surprise`, `problem`, `result`, `mistake` or `story`. `topic` is one or two plain words, reused across reels when it fits.
 - `brand` can have `handle`, `logo` (a file in `assets/`), `accent`, `accent2`, `background` and `ink`. Save it to `~/Breelkit/brand.json` as well if the user wants it on every reel.
 - `music` is optional: `{ "file": "assets/track.mp3", "volume": 0.18 }`. Use only a file the user supplies and has the rights to. It gets quieter under the voice.
 
@@ -91,7 +95,7 @@ Run `render <folder>` with a 10 minute timeout. Then write the post text: read `
 
 Tell the user where `out/reel.mp4` is, that `out/cover.png` and `out/reel.srt` go with it, and that `out/post/copy.html` has the text for each platform with copy buttons. Show the titles and captions in your reply too. Say the length and anything they should check, such as a claim or a name the voice may mispronounce. Offer one change at most.
 
-This plugin does not post to any account. The user uploads the video.
+This plugin does not post to any account. The user uploads the video. If they publish it, `/breelkit:results` can remember its numbers and use them for the next one. Say so once, on their first reel.
 
 ## Limits
 

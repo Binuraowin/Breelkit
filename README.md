@@ -31,6 +31,7 @@ Setup downloads a voice model of about 100 MB. It also downloads Chromium and FF
 /breelkit:reel https://example.com/my-blog-post
 /breelkit:reel make the second scene of my battery reel slower
 /breelkit:post I only publish on YouTube and Facebook
+/breelkit:results my battery reel has 4,200 views on YouTube
 ```
 
 Claude writes a script and waits for your approval. Then it makes the voice, animates each scene, checks its own frames and renders the video. Everything is saved in `~/Breelkit/reels/<name>/out/`.
@@ -57,6 +58,18 @@ Tell Claude where you publish, and it writes only what those platforms need:
 | **TikTok** | Caption and up to 5 hashtags |
 
 You can also save a tone, a language, a closing line and hashtags to use every time. Breelkit checks each platform's length and hashtag limits, then makes a page with a copy button for each part.
+
+## Learn from your results
+
+About a week after you publish, give Claude the numbers. Type them, or paste a screenshot of the analytics page or a CSV export.
+
+```
+/breelkit:results
+```
+
+Breelkit remembers each video's views, how many people stayed, how much they watched, likes, shares and saves. It compares videos at the same age, because older videos have had longer to collect views. Then it keeps a short list of lessons that Claude reads before it writes your next script.
+
+It looks for patterns only after 8 videos on one platform, and calls them ideas to test, not facts. Everything stays on your computer in `~/Breelkit/results.json`. It does not connect to your accounts, so it can't fetch the numbers by itself.
 
 ## How it works
 

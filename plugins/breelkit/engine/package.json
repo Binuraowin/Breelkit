@@ -1,6 +1,6 @@
 {
   "name": "breelkit-engine",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Local rendering engine for the breelkit plugin",
   "license": "MIT",

@@ -6,6 +6,7 @@
   "captions": true,
   "brand": {},
   "cover": { "scene": "hook", "at": "end" },
+  "traits": { "hook": "surprise", "topic": "phones" },
   "scenes": [
     { "id": "hook", "narration": "Your phone hits {eighty}eighty percent fast. Then it {crawl}crawls. That's on {purpose}purpose." },
     { "id": "seats", "narration": "Charging moves lithium into one side of the battery. Think of {seats}rows of empty seats." },
