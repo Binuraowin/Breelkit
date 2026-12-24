@@ -60,6 +60,5 @@ export function newReel(slug, style = 'chalk') {
     title: slug, style, voice: brand.voice || 'af_sarah', speed: 1, captions: true, brand,
     cover: { scene: '', at: 'end' }, scenes: [],
   });
-  fs.writeFileSync(path.join(dir, 'caption.txt'), '');
   console.log(dir);
 }

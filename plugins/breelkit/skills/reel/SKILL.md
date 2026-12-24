@@ -14,11 +14,13 @@ Run every command like this, with quotes around paths:
 node "${CLAUDE_PLUGIN_ROOT}/engine/cli.mjs" <command> --data "${CLAUDE_PLUGIN_DATA}"
 ```
 
-Commands: `new`, `voice`, `check`, `sheet`, `still`, `render`, `list`, `doctor`. Run it with no command to see the options.
+Commands: `new`, `voice`, `check`, `sheet`, `still`, `render`, `post`, `prefs`, `list`, `doctor`. Run it with no command to see the options.
 
 ## 1. Get ready
 
 Run `doctor`. If anything is missing, follow the plugin's `setup` skill first.
+
+Run `prefs` to see where the user publishes. If nothing is saved, ask once, in the same message as the script: which of YouTube, Instagram, Facebook and TikTok they post to. If they already said, don't ask. Never hold up the video for this.
 
 If the user is changing an existing reel, find it in `~/Breelkit/reels/`, make the change and go to the step it affects. A script change needs steps 3 to 6. A visual change needs steps 4 to 6 for that scene only.
 
@@ -85,9 +87,9 @@ For a reel that matters, have the `breelkit:reel-reviewer` agent look with fresh
 
 ## 6. Render and hand over
 
-Write the post caption in `caption.txt`: a first line that works alone, one or two useful lines, then up to five relevant hashtags. Then run `render <folder>` with a 10 minute timeout.
+Run `render <folder>` with a 10 minute timeout. Then write the post text: read `${CLAUDE_PLUGIN_ROOT}/skills/reel/references/post.md` and follow it.
 
-Tell the user where `out/reel.mp4` is, and that `out/cover.png`, `out/reel.srt` and `caption.txt` go with it. Say the length and anything they should check, such as a claim or a name the voice may mispronounce. Offer one change at most.
+Tell the user where `out/reel.mp4` is, that `out/cover.png` and `out/reel.srt` go with it, and that `out/post/copy.html` has the text for each platform with copy buttons. Show the titles and captions in your reply too. Say the length and anything they should check, such as a claim or a name the voice may mispronounce. Offer one change at most.
 
 This plugin does not post to any account. The user uploads the video.
 

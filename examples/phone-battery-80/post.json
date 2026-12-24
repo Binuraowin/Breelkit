@@ -1,0 +1,20 @@
+{
+  "youtube": {
+    "title": "Why your phone charges slowly after 80%",
+    "description": "Your phone races to 80% and then crawls. That is your charger protecting the battery. Here is what happens inside, in 25 seconds.\n\nIn a hurry? Unplug at 80%.",
+    "hashtags": ["#battery", "#howthingswork"],
+    "tags": ["why phone charges slowly after 80", "fast charging explained", "lithium ion battery", "phone battery health", "how batteries work"]
+  },
+  "instagram": {
+    "caption": "Your charger isn't broken. It slows down on purpose.\n\nNear full, there are few places left for lithium to go. Forcing it in wears the battery out.\n\nSave this for the next time you're charging in a rush: unplug at 80%.",
+    "hashtags": ["#battery", "#howthingswork", "#phonetips", "#science"]
+  },
+  "facebook": {
+    "caption": "Ever notice that the last 20% takes forever? Your phone is protecting its battery.\n\nDo you unplug early, or wait for 100%?",
+    "hashtags": ["#phonetips", "#howthingswork"]
+  },
+  "tiktok": {
+    "caption": "Why phone charging slows down after 80%, explained with empty seats.",
+    "hashtags": ["#battery", "#phonetips", "#howthingswork"]
+  }
+}

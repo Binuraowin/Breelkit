@@ -2,7 +2,7 @@
 
 # Breelkit
 
-Make animated explainer reels by talking to Claude. Give it an idea, a script or a blog post. You get a vertical video with a voice, word-by-word captions, a cover image and a post caption.
+Make animated explainer reels by talking to Claude. Give it an idea, a script or a blog post. You get a vertical video with a voice, word-by-word captions, a cover image, and post text for YouTube, Instagram, Facebook or TikTok.
 
 It is free and open source. There is no account, API key or subscription beyond Claude itself, and the videos carry no watermark. The voice and the rendering run on your own computer.
 
@@ -30,6 +30,7 @@ Setup downloads a voice model of about 100 MB. It also downloads Chromium and FF
 /breelkit:reel why the sky is blue
 /breelkit:reel https://example.com/my-blog-post
 /breelkit:reel make the second scene of my battery reel slower
+/breelkit:post I only publish on YouTube and Facebook
 ```
 
 Claude writes a script and waits for your approval. Then it makes the voice, animates each scene, checks its own frames and renders the video. Everything is saved in `~/Breelkit/reels/<name>/out/`.
@@ -41,7 +42,21 @@ Claude writes a script and waits for your approval. Then it makes the voice, ani
 | **Style** | `chalk`, `night` or `poster` |
 | **Voice** | 11 English voices, or your own recordings in any language |
 | **Brand** | Colors, handle and logo, saved once in `~/Breelkit/brand.json` |
+| **Platforms** | YouTube, Instagram, Facebook and TikTok, saved once in `~/Breelkit/publish.json` |
 | **Music** | Your own file. It gets quieter under the voice |
+
+## Post text for each platform
+
+Tell Claude where you publish, and it writes only what those platforms need:
+
+| Platform | What you get |
+|---|---|
+| **YouTube Shorts** | Title, description, hashtags and tags |
+| **Instagram Reels** | Caption and up to 5 hashtags |
+| **Facebook Reels** | Caption, hashtags and an optional title |
+| **TikTok** | Caption and up to 5 hashtags |
+
+You can also save a tone, a language, a closing line and hashtags to use every time. Breelkit checks each platform's length and hashtag limits, then makes a page with a copy button for each part.
 
 ## How it works
 

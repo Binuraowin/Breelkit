@@ -4,6 +4,7 @@ import { UserError, VOICES, setData, HOME } from './lib/env.mjs';
 import { setup, doctor } from './lib/setup.mjs';
 import { loadReel, newReel, styles } from './lib/reel.mjs';
 import { makeVoice } from './lib/voice.mjs';
+import { preparePost, showPrefs, PLATFORMS } from './lib/post.mjs';
 import { render, still, sheet, check } from './lib/render.mjs';
 
 const HELP = `breelkit <command>
@@ -15,7 +16,9 @@ const HELP = `breelkit <command>
   sheet <reel> [scene]            six frames per scene in one picture
   still <reel> <scene> [--at 1.5 | cue | end] [--out file.png]
   render <reel>                   make reel.mp4, cover.png and reel.srt
-  list                            styles and voices
+  post <reel>                     check post.json and make copy-ready text per platform
+  prefs                           show the saved publishing preferences
+  list                            styles, voices and platforms
 Every command takes --data <folder> for the installed packages.`;
 
 try {
@@ -35,7 +38,9 @@ try {
     case 'sheet': await sheet(reel(), b); break;
     case 'still': { const r = reel(); if (!b) throw new UserError('Which scene?'); await still(r, b, o.at, o.out); break; }
     case 'render': await render(reel()); break;
-    case 'list': console.log(`styles: ${styles().join(', ')}\nvoices: ${VOICES.join(', ')}`); break;
+    case 'post': ok = preparePost(reel()); break;
+    case 'prefs': showPrefs(); break;
+    case 'list': console.log(`styles: ${styles().join(', ')}\nvoices: ${VOICES.join(', ')}\nplatforms: ${Object.keys(PLATFORMS).join(', ')}`); break;
     default: console.log(HELP); ok = !cmd || !!o.help;
   }
   process.exit(ok ? 0 : 1);

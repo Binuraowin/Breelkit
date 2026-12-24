@@ -1,7 +1,7 @@
 {
   "name": "breelkit",
-  "version": "0.1.0",
-  "description": "Turn an idea, a script or a blog post into a narrated, animated vertical reel, rendered on your own computer. No accounts or API keys.",
+  "version": "0.2.0",
+  "description": "Turn an idea, a script or a blog post into a narrated, animated vertical reel, with a title, description and tags for each platform, rendered on your own computer. No accounts or API keys.",
   "author": { "name": "Binura Jayathunga" },
   "homepage": "https://github.com/Binuraowin/Breelkit",
   "repository": "https://github.com/Binuraowin/Breelkit",
