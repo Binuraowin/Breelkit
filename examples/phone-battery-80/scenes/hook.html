@@ -1,0 +1,19 @@
+<h1 class="title" style="position:absolute;top:0;left:0;width:920px">Why does your phone <span class="accent">slow down</span> at 80%?</h1>
+<svg class="fill" viewBox="0 0 920 1080">
+  <rect x="180" y="430" width="560" height="560" rx="70" fill="#fff" stroke="var(--ink)" stroke-width="12"/>
+  <rect x="380" y="394" width="160" height="42" rx="14" fill="var(--ink)"/>
+  <clipPath id="in"><rect x="204" y="454" width="512" height="512" rx="48"/></clipPath>
+  <g clip-path="url(#in)"><rect id="juice" x="204" width="512" height="620" fill="var(--accent2)"/></g>
+  <g stroke="var(--ink)" stroke-width="6" stroke-dasharray="4 20" stroke-linecap="round"><line x1="214" x2="706" y1="556" y2="556"/></g>
+</svg>
+<div id="pct" class="huge" style="position:absolute;top:640px;left:0;width:920px;text-align:center"></div>
+<div class="pop" style="--at:var(--cue-purpose);position:absolute;right:0;top:930px"><span class="chip" style="background:var(--accent);color:#fff;rotate:-4deg">On purpose</span></div>
+<script>
+  const juice = document.getElementById('juice'), pct = document.getElementById('pct');
+  onFrame((t, end) => {
+    const hit = cue('eighty') + 0.35, slow = cue('crawl');
+    const v = 12 + 68 * Math.min(1, t / hit) ** 1.15 + (t > slow ? 3 * (t - slow) / (end - slow) : 0);
+    juice.setAttribute('y', 966 - 512 * v / 100 + Math.sin(t * 5) * 3);
+    pct.textContent = Math.floor(v) + '%';
+  });
+</script>

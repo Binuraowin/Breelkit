@@ -1,0 +1,7 @@
+/* Chalk: cool pale board, cobalt and yellow, thick friendly outlines. */
+body { --bg: #e9efec; --ink: #13211d; --soft: #cfdbd6; --panel: #ffffff; --accent: #2348ff; --accent2: #ffc21a; --good: #12936a; --bad: #e5402a;
+  --display: "Bricolage Grotesque"; --body: "Instrument Sans"; --heavy: 800; --line: 7px; --radius: 40px; }
+.card { background: var(--panel); border: var(--line) solid var(--ink); border-radius: var(--radius); padding: 40px 44px; }
+.chip { display: inline-block; align-self: flex-start; background: var(--accent2); color: #13211d; border: 6px solid var(--ink); border-radius: 99px; padding: 14px 34px; font-weight: 700; font-size: 42px; }
+.cap { color: var(--ink); gap: .42em; }
+.cap .now { background: var(--ink); color: var(--bg); border-radius: 16px; box-shadow: 0 0 0 11px var(--ink); }

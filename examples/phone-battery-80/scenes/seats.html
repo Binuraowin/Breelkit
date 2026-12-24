@@ -1,0 +1,26 @@
+<h2 class="head" style="position:absolute;top:0;left:0;width:920px">Charging moves lithium<br><span class="wipe accent" style="--at:var(--cue-seats);display:inline-block">into empty seats</span></h2>
+<svg class="fill" viewBox="0 0 920 1080">
+  <rect x="330" y="300" width="580" height="700" rx="44" fill="#fff" stroke="var(--ink)" stroke-width="9"/>
+  <g id="seats"></g><g id="ions"></g>
+</svg>
+<script>
+  const NS = 'http://www.w3.org/2000/svg', COLS = 5, ROWS = 6;
+  const make = (tag, a, to) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); document.getElementById(to).append(e); return e; };
+  const seat = i => ({ x: 404 + (COLS - 1 - Math.floor(i / ROWS)) * 108, y: 366 + (i * 5 % ROWS) * 114 });
+  const seatEls = Array.from({ length: COLS * ROWS }, (_, i) => { const s = seat(i); return make('circle', { cx: s.x, cy: s.y, r: 40, fill: 'var(--bg)', stroke: 'var(--ink)', 'stroke-width': 5, 'stroke-dasharray': '10 9' }, 'seats'); });
+  const ion = () => { const g = make('g', { 'data-bleed': '' }, 'ions'); g.innerHTML = '<circle r="37" fill="var(--accent)" stroke="var(--ink)" stroke-width="6"/><text text-anchor="middle" y="13" font-size="36" font-weight="700" fill="#fff" data-overlap-ok>Li</text>'; return g; };
+  const put = (g, x, y, o = 1) => { g.setAttribute('transform', `translate(${x} ${y})`); g.setAttribute('opacity', o); };
+  const mix = (a, b, p) => a + (b - a) * p;
+</script>
+<p class="label fade" style="--at:.9s;position:absolute;left:0;top:1018px;width:910px;text-align:right">Battery's storage side</p>
+<script>
+  const ions = Array.from({ length: 4 }, ion);
+  onFrame(t => {
+    seatEls.forEach((s, i) => { const p = progress(t, cue('seats') - .2 + i * .02, .35); s.setAttribute('r', 40 * p); });
+    ions.forEach((g, i) => {
+      const s = seat(i), a = progress(t, .25 + i * .3, .8), b = progress(t, cue('seats') + .45 + i * .22, .55);
+      const wait = { x: 150, y: 440 + i * 130 };
+      put(g, mix(mix(-160, wait.x, a), s.x, b), mix(wait.y, s.y, b) + (b < .02 ? Math.sin(t * 4 + i) * 8 : 0));
+    });
+  });
+</script>

@@ -1,0 +1,12 @@
+{
+  "name": "breelkit",
+  "description": "Make animated explainer reels with Claude, for free, on your own computer",
+  "owner": { "name": "Binura Jayathunga" },
+  "plugins": [
+    {
+      "name": "breelkit",
+      "source": "./plugins/breelkit",
+      "description": "Turn an idea, a script or a blog post into a narrated, animated vertical reel. No accounts or API keys."
+    }
+  ]
+}
