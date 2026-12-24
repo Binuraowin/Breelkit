@@ -1,0 +1,34 @@
+<h2 class="head" style="position:absolute;top:0;left:0;width:920px"><span class="out" style="--at:var(--cue-plate);--for:.2s;position:absolute">Almost full?<br>Seats are hard to find</span><span class="rise" style="--at:var(--cue-plate);position:absolute;color:var(--bad)">Push too hard and<br>lithium piles up</span></h2>
+<svg class="fill" viewBox="0 0 920 1080">
+  <rect x="330" y="300" width="580" height="700" rx="44" fill="#fff" stroke="var(--ink)" stroke-width="9"/>
+  <g id="seats"></g><g id="ions"></g>
+</svg>
+<script>
+  const NS = 'http://www.w3.org/2000/svg', COLS = 5, ROWS = 6;
+  const make = (tag, a, to) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); document.getElementById(to).append(e); return e; };
+  const seat = i => ({ x: 404 + (COLS - 1 - Math.floor(i / ROWS)) * 108, y: 366 + (i * 5 % ROWS) * 114 });
+  const seatEls = Array.from({ length: COLS * ROWS }, (_, i) => { const s = seat(i); return make('circle', { cx: s.x, cy: s.y, r: 40, fill: 'var(--bg)', stroke: 'var(--ink)', 'stroke-width': 5, 'stroke-dasharray': '10 9' }, 'seats'); });
+  const ion = () => { const g = make('g', { 'data-bleed': '' }, 'ions'); g.innerHTML = '<circle r="37" fill="var(--accent)" stroke="var(--ink)" stroke-width="6"/><text text-anchor="middle" y="13" font-size="36" font-weight="700" fill="#fff" data-overlap-ok>Li</text>'; return g; };
+  const put = (g, x, y, o = 1) => { g.setAttribute('transform', `translate(${x} ${y})`); g.setAttribute('opacity', o); };
+  const mix = (a, b, p) => a + (b - a) * p;
+</script>
+<div class="pop" style="--at:var(--cue-wear);position:absolute;right:0;top:1000px"><span class="chip" style="background:var(--bad);color:#fff;rotate:-3deg">Battery wears out</span></div>
+<script>
+  const taken = Array.from({ length: 26 }, (_, i) => i), open = [26, 28];
+  taken.push(27, 29);
+  taken.forEach(i => { const s = seat(i); put(ion(), s.x, s.y); });
+  const seekers = open.map(ion), pile = Array.from({ length: 9 }, ion);
+  // Lost ions bump along the front before they find the last open seats.
+  onFrame(t => {
+    seekers.forEach((g, i) => {
+      const s = seat(open[i]), a = progress(t, .15 + i * .25, .6), land = progress(t, cue('hard') + .5 + i * .45, .5);
+      const wander = 640 + Math.sin(t * 3.4 + i * 2.4) * 250;
+      put(g, mix(mix(-140, 250 - i * 120, a), s.x, land), mix(wander, s.y, land));
+    });
+    pile.forEach((g, i) => {
+      const p = progress(t, cue('plate') - .35 + i * .13, .45), col = Math.floor(i / 6), y = 366 + (i % 6) * 114 + (col ? 57 : 0);
+      put(g, mix(-140, 282 - col * 88, p), y);
+      g.firstChild.setAttribute('fill', p > .97 ? 'var(--bad)' : 'var(--accent)');
+    });
+  });
+</script>

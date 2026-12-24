@@ -1,0 +1,16 @@
+{
+  "title": "Why your phone slows down at 80%",
+  "style": "chalk",
+  "voice": "af_sarah",
+  "speed": 1.05,
+  "captions": true,
+  "brand": {},
+  "cover": { "scene": "hook", "at": "end" },
+  "scenes": [
+    { "id": "hook", "narration": "Your phone hits {eighty}eighty percent fast. Then it {crawl}crawls. That's on {purpose}purpose." },
+    { "id": "seats", "narration": "Charging moves lithium into one side of the battery. Think of {seats}rows of empty seats." },
+    { "id": "rush", "narration": "Early on, every ion finds a seat {rush}right away. So your phone can pull in lots of power." },
+    { "id": "full", "narration": "Near full, open seats are {hard}hard to find. Push too hard, and lithium {plate}piles up on the surface. That {wear}wears the battery out." },
+    { "id": "ease", "narration": "So the charger {ease}eases off. Need a quick top up? {stop}Unplug at eighty." }
+  ]
+}

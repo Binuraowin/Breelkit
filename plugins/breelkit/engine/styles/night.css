@@ -1,0 +1,8 @@
+/* Night: deep plum, amber and mint, thin technical lines. Suits software and science. */
+body { --bg: #1d1128; --ink: #f8eef5; --soft: #46315a; --panel: #2b1b3a; --accent: #ffb648; --accent2: #7fe3c4; --good: #7fe3c4; --bad: #ff7a70;
+  --display: "Space Grotesk"; --body: "Space Grotesk"; --mono: "JetBrains Mono"; --heavy: 700; --line: 4px; --radius: 18px; }
+#bg { background: radial-gradient(circle, #3d2850 3px, transparent 3.5px) 20px 20px / 60px 60px; -webkit-mask: linear-gradient(#000 0 15%, transparent 60%); }
+.card { background: var(--panel); border: var(--line) solid var(--soft); border-radius: var(--radius); padding: 38px 42px; }
+.chip { display: inline-block; align-self: flex-start; border: var(--line) solid var(--accent); color: var(--accent); border-radius: 12px; padding: 12px 28px; font-family: var(--mono); font-weight: 600; font-size: 38px; }
+.cap { color: var(--ink); }
+.cap .now { color: var(--accent); }

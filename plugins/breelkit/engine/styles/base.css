@@ -1,0 +1,51 @@
+/* Shared by every style: frame, safe area, type scale and motion helpers. */
+*, *::before, *::after { box-sizing: border-box; margin: 0; animation-play-state: paused !important; transition: none !important; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 48px; line-height: 1.25; -webkit-font-smoothing: antialiased; }
+#bg { position: absolute; inset: 0; }
+#stage { position: absolute; left: 80px; top: 230px; width: 920px; height: 1080px; }
+body:not(.first) #stage { animation: stage-in .3s cubic-bezier(.2,.8,.2,1) both, stage-out .14s calc(var(--dur) - .14s) ease-in forwards; }
+body.first #stage { animation: stage-out .14s calc(var(--dur) - .14s) ease-in forwards; }
+body.last #stage { animation: stage-in .3s cubic-bezier(.2,.8,.2,1) both; }
+body.first.last #stage { animation: none; }
+@keyframes stage-in { from { opacity: 0; transform: translateY(46px); } }
+@keyframes stage-out { to { opacity: 0; transform: translateY(-34px); } }
+
+#captions { position: absolute; left: 90px; right: 90px; top: 1356px; height: 150px; }
+.cap { position: absolute; inset: 0; display: none; justify-content: center; align-items: center; gap: .26em; font-family: var(--display); font-weight: 700; font-size: 68px; line-height: 1; white-space: nowrap; }
+.cap.on { display: flex; }
+#brand { position: absolute; left: 80px; top: 136px; display: flex; align-items: center; gap: 18px; font-size: 34px; font-weight: 600; }
+#brand img { height: 56px; }
+
+/* Type */
+.huge { font-family: var(--display); font-weight: var(--heavy); font-size: 210px; line-height: .9; letter-spacing: -.04em; }
+.title { font-family: var(--display); font-weight: var(--heavy); font-size: 112px; line-height: 1; letter-spacing: -.025em; text-wrap: balance; }
+.head { font-family: var(--display); font-weight: var(--heavy); font-size: 76px; line-height: 1.04; letter-spacing: -.015em; text-wrap: balance; }
+.text { font-size: 48px; line-height: 1.28; }
+.label { font-size: 38px; font-weight: 600; line-height: 1.2; }
+.accent { color: var(--accent); }
+
+/* Layout */
+.fill { position: absolute; inset: 0; }
+.stack { display: flex; flex-direction: column; gap: 32px; }
+.row { display: flex; align-items: center; gap: 28px; }
+.middle { justify-content: center; align-items: center; text-align: center; }
+
+/* Motion. --at is when it starts (a time or var(--cue-name)); --for is how long it takes. */
+.rise, .pop, .fade, .wipe, .grow, .drop, .out, .draw { --at: 0s; }
+.rise { animation: rise var(--for, .55s) var(--at) cubic-bezier(.16,1,.3,1) both; }
+.drop { animation: drop var(--for, .55s) var(--at) cubic-bezier(.3,1.35,.5,1) both; }
+.pop  { animation: pop var(--for, .45s) var(--at) cubic-bezier(.3,1.5,.5,1) both; }
+.fade { animation: fade var(--for, .4s) var(--at) ease-out both; }
+.wipe { animation: wipe var(--for, .6s) var(--at) cubic-bezier(.65,0,.2,1) both; }
+.grow { animation: grow var(--for, .7s) var(--at) cubic-bezier(.2,.8,.2,1) both; transform-origin: var(--from, left center); }
+.out  { animation: fade var(--for, .3s) var(--at) ease-in reverse both; }
+/* For SVG strokes. Add pathLength="1" to the shape. */
+.draw { stroke-dasharray: 1; animation: draw var(--for, .8s) var(--at) cubic-bezier(.5,0,.2,1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(64px); } }
+@keyframes drop { from { opacity: 0; transform: translateY(-120px); } }
+@keyframes pop { from { opacity: 0; transform: scale(.5); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes wipe { from { clip-path: inset(-10% 100% -10% -5%); } to { clip-path: inset(-10% -5% -10% -5%); } }
+@keyframes grow { from { transform: scaleX(0); } }
+@keyframes draw { from { stroke-dashoffset: 1; stroke-opacity: 0; } 1% { stroke-opacity: 1; } to { stroke-dashoffset: 0; } }

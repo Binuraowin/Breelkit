@@ -1,0 +1,8 @@
+/* Poster: one loud flat color, heavy soft serif. Suits opinions, lists and stories. */
+body { --bg: #ff6a3d; --ink: #22100a; --soft: #ff8f6b; --panel: #fff3e6; --accent: #fff3e6; --accent2: #ffd84d; --good: #0f6b4f; --bad: #a3150f;
+  --display: "Fraunces"; --body: "Instrument Sans"; --heavy: 900; --line: 0px; --radius: 0px; }
+.huge, .title, .head, .cap { font-variation-settings: "SOFT" 100, "WONK" 0; }
+.card { background: var(--panel); color: #22100a; padding: 44px 48px; }
+.chip { display: inline-block; align-self: flex-start; background: var(--ink); color: var(--panel); padding: 14px 32px; font-weight: 700; font-size: 42px; }
+.cap { color: var(--ink); font-weight: 900; }
+.cap .now { color: var(--panel); }

@@ -1,0 +1,67 @@
+1
+00:00:00,120 --> 00:00:01,980
+Your phone hits eighty percent fast.
+
+2
+00:00:02,120 --> 00:00:02,840
+Then it crawls.
+
+3
+00:00:02,980 --> 00:00:03,920
+That's on purpose.
+
+4
+00:00:04,420 --> 00:00:06,670
+Charging moves lithium into one side of the
+
+5
+00:00:06,670 --> 00:00:07,070
+battery.
+
+6
+00:00:07,210 --> 00:00:08,770
+Think of rows of empty seats.
+
+7
+00:00:09,253 --> 00:00:11,534
+Early on, every ion finds a seat right
+
+8
+00:00:11,534 --> 00:00:11,833
+away.
+
+9
+00:00:11,973 --> 00:00:13,679
+So your phone can pull in lots of
+
+10
+00:00:13,679 --> 00:00:13,973
+power.
+
+11
+00:00:14,453 --> 00:00:16,703
+Near full, open seats are hard to find.
+
+12
+00:00:16,843 --> 00:00:18,827
+Push too hard, and lithium piles up on
+
+13
+00:00:18,827 --> 00:00:19,443
+the surface.
+
+14
+00:00:19,583 --> 00:00:20,903
+That wears the battery out.
+
+15
+00:00:21,387 --> 00:00:22,827
+So the charger eases off.
+
+16
+00:00:22,967 --> 00:00:24,007
+Need a quick top up?
+
+17
+00:00:24,147 --> 00:00:25,097
+Unplug at eighty.
